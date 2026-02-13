@@ -24,6 +24,7 @@ import os
 import sys
 import re
 import time
+import urllib.parse
 import mylar
 from mylar import logger, cdh_mapping
 
@@ -52,13 +53,13 @@ class NZBGet(object):
         logon_info = ''
         if mylar.CONFIG.NZBGET_USERNAME is not None:
             logon_info = '%s:'
-            val = val + (mylar.CONFIG.NZBGET_USERNAME,)
+            val = val + (urllib.parse.quote(mylar.CONFIG.NZBGET_USERNAME, safe=''),)
         if mylar.CONFIG.NZBGET_PASSWORD is not None:
             if logon_info == '':
                 logon_info = ':%s'
             else:
                 logon_info += '%s'
-            val = val + (mylar.CONFIG.NZBGET_PASSWORD,)
+            val = val + (urllib.parse.quote(mylar.CONFIG.NZBGET_PASSWORD, safe=''),)
         if logon_info != '':
             url = url + '/' + logon_info
         url = url + '/xmlrpc'

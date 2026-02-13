@@ -7543,10 +7543,10 @@ class WebInterface(object):
         logon_info = ''
         if all([nzbusername is not None, nzbpassword is not None]):
             logon_info = '%s:%s'
-            nzbparams = nzbparams + (nzbusername, nzbpassword,)
+            nzbparams = nzbparams + (urllib.parse.quote(nzbusername, safe=''), urllib.parse.quote(nzbpassword, safe=''),)
         elif nzbusername is not None:
             logon_info = '%s:'
-            nzbparams = nzbparams + (nzbusername,)
+            nzbparams = nzbparams + (urllib.parse.quote(nzbusername, safe=''),)
         if logon_info != '':
             url = url + '/' + logon_info
         url = url + '/xmlrpc'
